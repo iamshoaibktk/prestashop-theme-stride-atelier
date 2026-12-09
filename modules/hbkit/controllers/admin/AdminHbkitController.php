@@ -51,6 +51,7 @@ class AdminHbkitController extends ModuleAdminController
             switch ($action) {
                 case 'save_options': $this->saveOptions(); $this->confirmations[] = $this->t('Design saved. Open the shop to see it.'); break;
                 case 'save_topbar': $this->saveTopbar(); $this->confirmations[] = $this->t('Top bar saved.'); break;
+                case 'save_texts': $this->saveTexts(); $this->confirmations[] = $this->t('Shop texts saved.'); break;
                 case 'add_section': $id = $this->addSection((string) Tools::getValue('type')); Tools::redirectAdmin($this->url(['view' => 'edit', 'id_section' => $id])); break;
                 case 'save_section': $this->saveSection($id); $this->confirmations[] = $this->t('Section saved.'); break;
                 case 'toggle': $s = new HbkitSection($id); $s->active = !$s->active; $s->update(); Tools::redirectAdmin($this->url()); break;
@@ -99,6 +100,7 @@ class AdminHbkitController extends ModuleAdminController
                 'options' => $this->url(['view' => 'options']),
                 'design' => array_map(function ($g) { return $this->url(['view' => 'options', 'group' => $g]); }, array_combine(array_keys($this->designGroups()), array_keys($this->designGroups()))),
                 'topbar' => $this->url(['view' => 'topbar']),
+                'texts' => $this->url(['view' => 'texts']),
                 'import' => $this->url(['view' => 'import']),
                 'front' => $this->context->link->getPageLink('index'),
                 'self' => $this->url(['view' => $view] + (Tools::getValue('id_section') ? ['id_section' => (int) Tools::getValue('id_section')] : []) + (Tools::getValue('group') ? ['group' => preg_replace('/[^a-z]/', '', (string) Tools::getValue('group'))] : [])),
@@ -824,12 +826,114 @@ class AdminHbkitController extends ModuleAdminController
     }
 
     /* ------------------------------------------------------------------ */
+    /* Shop texts                                                          */
+    /* ------------------------------------------------------------------ */
+
+    /** Texts that keep simple formatting (paragraphs, bold, links); the others are plain text. */
+    private const RICH_TEXTS = ['delivery', 'news_text'];
+
+    private function viewTexts(): string
+    {
+        $languages = Language::getLanguages(false);
+        $values = [];
+        foreach (Hbkit::TEXT_KEYS as $key => $name) {
+            foreach ($languages as $l) {
+                $values[$name][(int) $l['id_lang']] = (string) Configuration::get($key, (int) $l['id_lang']);
+            }
+        }
+        $lines = [];
+        foreach (['product_note', 'search_popular'] as $name) {
+            foreach ($values[$name] as $idLang => $value) {
+                $lines[$name][$idLang] = array_values(array_filter(array_map('trim', explode('|', $value)), 'strlen')) ?: [''];
+            }
+        }
+
+        // A regional language with no texts at all (for example Español (Colombia)) can start from its base language.
+        $byIso = [];
+        foreach ($languages as $l) {
+            $byIso[strtolower((string) $l['iso_code'])] = $l;
+        }
+        $copyFrom = [];
+        foreach ($languages as $l) {
+            $id = (int) $l['id_lang'];
+            $empty = true;
+            foreach ($values as $perLang) {
+                if (trim($perLang[$id]) !== '') {
+                    $empty = false;
+                    break;
+                }
+            }
+            $base = Hbkit::demoIso($l);
+            if ($empty && $base !== strtolower((string) $l['iso_code']) && isset($byIso[$base])) {
+                $copyFrom[$id] = ['id' => (int) $byIso[$base]['id_lang'], 'name' => preg_replace('/\s*\(.*\)$/', '', (string) $byIso[$base]['name']), 'lang' => (string) $l['name']];
+            }
+        }
+
+        return $this->fetchTpl('texts', [
+            'hbk_texts' => $values,
+            'hbk_text_lines' => $lines,
+            'hbk_text_copy' => $copyFrom,
+            'hbk_text_shown' => $this->textsShown(),
+            'hbk_tokens' => Hbkit::getTokens(),
+        ]);
+    }
+
+    /** Which texts the active theme and settings show, so a field with no effect can say so. */
+    private function textsShown(): array
+    {
+        $t = Hbkit::getTokens();
+        $dir = _PS_ALL_THEMES_DIR_ . $this->context->shop->theme->getName() . '/';
+        $found = ['delivery' => false, 'news_title' => false, 'news_text' => false];
+        foreach (['templates', 'modules'] as $sub) {
+            if (!is_dir($dir . $sub)) {
+                continue;
+            }
+            $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir . $sub, FilesystemIterator::SKIP_DOTS));
+            foreach ($it as $file) {
+                if ($file->getExtension() !== 'tpl') {
+                    continue;
+                }
+                $src = (string) file_get_contents($file->getPathname());
+                foreach (array_keys($found) as $name) {
+                    if (!$found[$name] && strpos($src, 'texts.' . $name) !== false) {
+                        $found[$name] = true;
+                    }
+                }
+            }
+        }
+
+        return $found + [
+            'product_note' => true,
+            'size_hint' => true,
+            'next_category' => true,
+            'search_placeholder' => in_array($t['search_style'], ['panel', 'field'], true),
+            'search_popular' => $t['search_style'] === 'panel',
+        ];
+    }
+
+    private function saveTexts(): void
+    {
+        foreach (Hbkit::TEXT_KEYS as $key => $name) {
+            $value = [];
+            foreach (Language::getLanguages(false) as $l) {
+                $v = trim((string) Tools::getValue('txt_' . $name . '_' . $l['id_lang']));
+                $v = in_array($name, self::RICH_TEXTS, true) ? strip_tags($v, '<p><br><b><strong><i><em><a>') : strip_tags($v);
+                if (in_array($name, ['product_note', 'search_popular'], true)) {
+                    $v = implode('|', array_filter(array_map('trim', explode('|', $v)), 'strlen'));
+                }
+                $value[(int) $l['id_lang']] = $v;
+            }
+            Configuration::updateValue($key, $value, in_array($name, self::RICH_TEXTS, true));
+        }
+    }
+
+    /* ------------------------------------------------------------------ */
     /* Demo import                                                         */
     /* ------------------------------------------------------------------ */
 
     private function viewImport(): string
     {
-        $iso = (string) $this->context->language->iso_code;
+        $iso = Hbkit::demoIso(['iso_code' => $this->context->language->iso_code, 'language_code' => $this->context->language->language_code]);
         $packs = HbkitImporter::findPacks();
         foreach ($packs as $k => $pack) {
             $packs[$k]['description'] = $pack['descriptions'][$iso] ?? $pack['description'];

@@ -32,6 +32,10 @@
             <li class="hbbo-nav__item{if $hbk_view == 'options' && $hbk_group_key == $gkey} is-current{/if}"><i class="material-icons" aria-hidden="true">{$g.icon}</i><a class="hbbo-nav__link" href="{$hbk_urls.design[$gkey]}">{$g.title|escape:'html':'UTF-8'}</a></li>
           {/foreach}
         </ul>
+        <p class="hbbo-nav__label">{l s='Texts' d='Modules.Hbkit.Admin'}</p>
+        <ul class="hbbo-nav__list">
+          <li class="hbbo-nav__item{if $hbk_view == 'texts'} is-current{/if}"><i class="material-icons" aria-hidden="true">translate</i><a class="hbbo-nav__link" href="{$hbk_urls.texts}">{l s='Shop texts' d='Modules.Hbkit.Admin'}</a></li>
+        </ul>
         <p class="hbbo-nav__label">{l s='Tools' d='Modules.Hbkit.Admin'}</p>
         <ul class="hbbo-nav__list">
           <li class="hbbo-nav__item{if $hbk_view == 'import'} is-current{/if}"><i class="material-icons" aria-hidden="true">download</i><a class="hbbo-nav__link" href="{$hbk_urls.import}">{l s='Demo import' d='Modules.Hbkit.Admin'}</a></li>

@@ -106,11 +106,29 @@ class Hbkit extends Module
         'HBKIT_TXT_SIZE_HINT' => 'size_hint',
     ];
 
+    /** The ten languages every demo pack is written in. */
+    public const DEMO_LANGS = ['en', 'fr', 'es', 'it', 'pl', 'de', 'cs', 'nl', 'pt', 'ru'];
+
+    /**
+     * The demo language for a shop language: its iso code when a demo is written in it, otherwise the base
+     * of its language code, so es-co ("cb"), es-mx, pt-br, en-gb or fr-ca get the es, pt, en or fr texts.
+     */
+    public static function demoIso(array $lang): string
+    {
+        $iso = strtolower((string) ($lang['iso_code'] ?? ''));
+        if (in_array($iso, self::DEMO_LANGS, true)) {
+            return $iso;
+        }
+        $base = strtolower((string) strtok((string) ($lang['language_code'] ?? ($lang['locale'] ?? '')), '-_'));
+
+        return in_array($base, self::DEMO_LANGS, true) ? $base : $iso;
+    }
+
     public function __construct()
     {
         $this->name = 'hbkit';
         $this->tab = 'front_office_features';
-        $this->version = '1.1.3';
+        $this->version = '1.1.4';
         $this->author = 'iamshoaibktk@gmail.com';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '9.0.0', 'max' => _PS_VERSION_];

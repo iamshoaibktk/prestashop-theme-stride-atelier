@@ -40,7 +40,9 @@ class HbkitImporter
             throw new PrestaShopException('demo.json is not valid JSON: ' . json_last_error_msg());
         }
         foreach (Language::getLanguages(false) as $l) {
-            $this->langs[(int) $l['id_lang']] = strtolower($l['iso_code']);
+            // Demo texts are keyed by the ten kit languages (en, fr, es...). A regional language such as
+            // Español (Colombia), whose iso code is "cb", takes the texts of its base language.
+            $this->langs[(int) $l['id_lang']] = Hbkit::demoIso($l);
         }
         $this->idShop = (int) Context::getContext()->shop->id;
     }

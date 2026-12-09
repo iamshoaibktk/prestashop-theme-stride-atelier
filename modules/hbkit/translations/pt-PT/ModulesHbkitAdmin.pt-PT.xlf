@@ -1998,6 +1998,126 @@
         <source>See all on GitHub</source>
         <target>Ver tudo no GitHub</target>
       </trans-unit>
+      <trans-unit id="79a1e59d2ce09578beb691cc5641a47c">
+        <source>%lang% has no texts yet.</source>
+        <target>%lang% ainda não tem textos.</target>
+      </trans-unit>
+      <trans-unit id="8a389feec016161be168ec4a2d44e26b">
+        <source>A Delivery tab on the product page, in themes that have one.</source>
+        <target>Um separador Entrega na página do produto, nos temas que o têm.</target>
+      </trans-unit>
+      <trans-unit id="5e9d6076678f1672da370c6c50a49d7d">
+        <source>Add a point</source>
+        <target>Adicionar um ponto</target>
+      </trans-unit>
+      <trans-unit id="0c347de071c33b64b9fa296d5be0648d">
+        <source>Add a search</source>
+        <target>Adicionar uma pesquisa</target>
+      </trans-unit>
+      <trans-unit id="18623ca409a69135aa98b1afc4558c5f">
+        <source>At the end of a category, the button to the next one. Empty uses “Next category”.</source>
+        <target>No fim de uma categoria, o botão para a seguinte. Vazio, usa «Categoria seguinte».</target>
+      </trans-unit>
+      <trans-unit id="01c6d9162b5fd6e1dac7263f3f086ccc">
+        <source>Copy from %base%</source>
+        <target>Copiar de %base%</target>
+      </trans-unit>
+      <trans-unit id="5a8774b08c347b0753d8985e30944f1b">
+        <source>Delivery and returns</source>
+        <target>Entrega e devoluções</target>
+      </trans-unit>
+      <trans-unit id="dbf34feeefff84603d3bd824a97e3593">
+        <source>For example: Free delivery over €100</source>
+        <target>Por exemplo: Entrega grátis acima de 100 €</target>
+      </trans-unit>
+      <trans-unit id="9e31b08a00c1ed653bcaa517dee84714">
+        <source>Newsletter block</source>
+        <target>Bloco de newsletter</target>
+      </trans-unit>
+      <trans-unit id="07f11b6b0fe1ac165eb718dad408ce4d">
+        <source>Next category</source>
+        <target>Categoria seguinte</target>
+      </trans-unit>
+      <trans-unit id="8870a5ed71bfa90060170710549db33e">
+        <source>Next category button</source>
+        <target>Botão de categoria seguinte</target>
+      </trans-unit>
+      <trans-unit id="83961970423b2c8fada5e6489b3943f0">
+        <source>Not shown by this theme</source>
+        <target>Não mostrado por este tema</target>
+      </trans-unit>
+      <trans-unit id="648662c8a89a4f7111c4eb3ad565172c">
+        <source>Nothing shows here in this language.</source>
+        <target>Nada é mostrado aqui neste idioma.</target>
+      </trans-unit>
+      <trans-unit id="6f5d9c2d853659804e35c627b7bd7c75">
+        <source>One short line each: delivery, returns, a guarantee. Two or more show as a list; one shows as a plain line.</source>
+        <target>Uma linha curta cada: entrega, devoluções, garantia. Dois ou mais aparecem em lista; um só aparece como linha simples.</target>
+      </trans-unit>
+      <trans-unit id="2a3cd5946cfd317eb99c3d32e35e2d4c">
+        <source>Point</source>
+        <target>Ponto</target>
+      </trans-unit>
+      <trans-unit id="39e0387087866e8b90a3d3bd2e41c857">
+        <source>Points under Add to cart</source>
+        <target>Pontos abaixo de Adicionar ao carrinho</target>
+      </trans-unit>
+      <trans-unit id="29eaea45d0b4d75cf6abee60dd612aa7">
+        <source>Popular searches</source>
+        <target>Pesquisas populares</target>
+      </trans-unit>
+      <trans-unit id="d6059222d9deb4c2d0f60e277258b388">
+        <source>Preview on the product page</source>
+        <target>Pré-visualização na página do produto</target>
+      </trans-unit>
+      <trans-unit id="437ac95a91364eb49587af5e146b1745">
+        <source>Search products</source>
+        <target>Pesquisar produtos</target>
+      </trans-unit>
+      <trans-unit id="90868bb81c8f0bb2172bfe537c0be674">
+        <source>Search term</source>
+        <target>Termo de pesquisa</target>
+      </trans-unit>
+      <trans-unit id="73421fe90eecbc4896bd6eceecfa84e9">
+        <source>Shop texts</source>
+        <target>Textos da loja</target>
+      </trans-unit>
+      <trans-unit id="6f6b860ffa2cdb8d7f3e730072f677d8">
+        <source>Shop texts saved.</source>
+        <target>Textos da loja guardados.</target>
+      </trans-unit>
+      <trans-unit id="e3c34e0a4f6d38a278ea473ef618bf08">
+        <source>Short texts the theme shows around the shop: under Add to cart, in the search, on category pages and in the newsletter block. Each has a version per language. Leave one empty to hide it.</source>
+        <target>Textos curtos que o tema mostra na loja: abaixo de Adicionar ao carrinho, na pesquisa, nas páginas de categoria e no bloco de newsletter. Cada um tem uma versão por idioma. Deixe um vazio para o ocultar.</target>
+      </trans-unit>
+      <trans-unit id="b7de6d8efa7a7d2163b964961c42f817">
+        <source>Shown as quick links when the search opens, before anything is typed.</source>
+        <target>Mostradas como ligações rápidas quando a pesquisa abre, antes de escrever.</target>
+      </trans-unit>
+      <trans-unit id="d0bac83b745d6fc72a95ac2cdfa3814f">
+        <source>Shown in the newsletter sign-up block, above the email field.</source>
+        <target>Mostrado no bloco de inscrição na newsletter, acima do campo de email.</target>
+      </trans-unit>
+      <trans-unit id="b88050c9aecd567851c33b2862ac7076">
+        <source>Shown under the size buttons.</source>
+        <target>Mostrado abaixo dos botões de tamanho.</target>
+      </trans-unit>
+      <trans-unit id="8607eab2b8948e3216728e91022036fb">
+        <source>Size tip</source>
+        <target>Dica de tamanho</target>
+      </trans-unit>
+      <trans-unit id="b09bf2afbb1ba65497288e6acb9be934">
+        <source>Text in the search box</source>
+        <target>Texto na caixa de pesquisa</target>
+      </trans-unit>
+      <trans-unit id="8957b8a4d2d2d8f7e4c5f7a4c365255f">
+        <source>Texts</source>
+        <target>Textos</target>
+      </trans-unit>
+      <trans-unit id="1f14e1a12dd87d5645f4d6540cd32d0c">
+        <source>The shop shows nothing here in this language. Start from the %base% texts and adjust them.</source>
+        <target>A loja não mostra nada aqui neste idioma. Comece pelos textos em %base% e ajuste-os.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

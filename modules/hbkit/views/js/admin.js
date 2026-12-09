@@ -96,6 +96,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!src || src.value.trim() === '') return;
         groups[k].forEach(function (el) { if (el !== src && el.value.trim() === '') { el.value = src.value; } });
       });
+      root.dispatchEvent(new CustomEvent('k:copied'));
       markMissing(); markDirty();
     }
   });
@@ -317,6 +318,74 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     $$('.js-k-msg-list', box).forEach(function (ul) { sortable(ul, '.js-k-msg-row', function () { sync(); markDirty(); }); });
     sync();
+  });
+
+  /* ---------- shop texts: lists of short lines kept in one field per language ---------- */
+  $$('.js-k-lines').forEach(function (box) {
+    var sep = box.getAttribute('data-sep') || '|';
+    var pv = box.getAttribute('data-preview') ? $(box.getAttribute('data-preview')) : null;
+    function value(lang) { return box.querySelector('.js-k-lines-value[data-lang="' + lang + '"]'); }
+    function preview() {
+      if (!pv) return;
+      var ul = box.querySelector('.js-k-lines-list[data-lang="' + currentLang() + '"]');
+      var items = ul ? $$('.js-k-lines-input', ul).map(function (i) { return i.value.trim(); }).filter(Boolean) : [];
+      pv.textContent = '';
+      items.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; pv.appendChild(li); });
+      var empty = $('.js-k-pnote-empty'); if (empty) empty.hidden = items.length > 0;
+    }
+    function sync() {
+      $$('.js-k-lines-list', box).forEach(function (ul) {
+        var v = value(ul.getAttribute('data-lang'));
+        if (v) v.value = $$('.js-k-lines-input', ul).map(function (i) { return i.value.trim(); }).filter(Boolean).join(sep);
+      });
+      preview(); markMissing();
+    }
+    /* Rebuild the rows of every language from its field, after a copy between languages. */
+    function render() {
+      $$('.js-k-lines-list', box).forEach(function (ul) {
+        var v = value(ul.getAttribute('data-lang'));
+        var parts = v ? v.value.split(sep).map(function (t) { return t.trim(); }).filter(Boolean) : [];
+        if (!parts.length) parts = [''];
+        var tpl = ul.querySelector('.js-k-lines-row');
+        $$('.js-k-lines-row', ul).slice(1).forEach(function (r) { r.remove(); });
+        parts.forEach(function (t, i) {
+          var row = i === 0 ? tpl : tpl.cloneNode(true);
+          row.querySelector('.js-k-lines-input').value = t;
+          if (i > 0) ul.appendChild(row);
+        });
+      });
+      preview();
+    }
+    box.addEventListener('input', sync);
+    box.addEventListener('click', function (e) {
+      if (e.target.closest('.js-k-lines-add')) {
+        var ul = box.querySelector('.js-k-lines-list:not([hidden])');
+        var li = ul.querySelector('.js-k-lines-row').cloneNode(true);
+        li.querySelector('.js-k-lines-input').value = ''; ul.appendChild(li); li.querySelector('.js-k-lines-input').focus(); sync();
+      }
+      if (e.target.closest('.js-k-lines-remove')) {
+        var row = e.target.closest('.js-k-lines-row');
+        if (row.parentNode.children.length > 1) row.remove(); else row.querySelector('.js-k-lines-input').value = '';
+        sync(); markDirty();
+      }
+    });
+    $$('.js-k-lines-list', box).forEach(function (ul) { sortable(ul, '.js-k-lines-row', function () { sync(); markDirty(); }); });
+    root.addEventListener('k:copied', render);
+    root.addEventListener('click', function (e) { if (e.target.closest('.js-k-lang')) preview(); });
+    preview();
+  });
+  /* A regional language with no texts copies every text of its base language (es-co from es). */
+  root.addEventListener('click', function (e) {
+    var b = e.target.closest('.js-k-copy-from');
+    if (!b) return;
+    var from = b.getAttribute('data-from'), to = b.getAttribute('data-to');
+    $$('.hbk-l[name$="_' + to + '"]').forEach(function (el) {
+      var src = root.querySelector('[name="' + el.name.replace(/_\d+$/, '_' + from) + '"]');
+      if (src && el.value.trim() === '') el.value = src.value;
+    });
+    var note = b.closest('.k-textcopy'); if (note) note.remove();
+    root.dispatchEvent(new CustomEvent('k:copied'));
+    markMissing(); markDirty();
   });
 
   /* ---------- demo import: confirm dialog ---------- */
