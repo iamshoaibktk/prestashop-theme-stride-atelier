@@ -28,8 +28,11 @@ class AdminHbkitController extends ModuleAdminController
     public function setMedia($isNewTheme = false)
     {
         parent::setMedia($isNewTheme);
-        $this->addCSS($this->module->getPathUri() . 'views/css/admin.css');
-        $this->addJS($this->module->getPathUri() . 'views/js/admin.js');
+        // The file time in the address makes browsers load the new file after an update instead of a cached
+        // copy: with an old admin.js the Shop texts rows (add, remove, save) did nothing (1.1.4).
+        $dir = $this->module->getLocalPath();
+        $this->addCSS($this->module->getPathUri() . 'views/css/admin.css?v=' . (int) @filemtime($dir . 'views/css/admin.css'));
+        $this->addJS($this->module->getPathUri() . 'views/js/admin.js?v=' . (int) @filemtime($dir . 'views/js/admin.js'));
     }
 
     private function url(array $params = []): string

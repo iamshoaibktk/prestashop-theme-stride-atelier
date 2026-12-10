@@ -327,7 +327,8 @@ document.addEventListener('DOMContentLoaded', function () {
     function value(lang) { return box.querySelector('.js-k-lines-value[data-lang="' + lang + '"]'); }
     function preview() {
       if (!pv) return;
-      var ul = box.querySelector('.js-k-lines-list[data-lang="' + currentLang() + '"]');
+      // A shop with one language has no language bar: preview its only list.
+      var ul = box.querySelector('.js-k-lines-list[data-lang="' + currentLang() + '"]') || box.querySelector('.js-k-lines-list:not([hidden])');
       var items = ul ? $$('.js-k-lines-input', ul).map(function (i) { return i.value.trim(); }).filter(Boolean) : [];
       pv.textContent = '';
       items.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; pv.appendChild(li); });

@@ -340,3 +340,4 @@
 .hbbo .k-pnote-pv__list li { display: flex; gap: 12px; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--pv-line); font-size: 14px; }
 .hbbo .k-pnote-pv__list li::before { content: "\25C6"; color: var(--pv-accent); font-size: 10px; }
 .hbbo .k-pnote-pv__empty { margin: 16px 0 0; padding: 14px; border: 1px dashed var(--pv-line); border-radius: 6px; font-size: 13px; text-align: center; opacity: .75; }
+.hbbo .k-lang:empty { display: none; }
