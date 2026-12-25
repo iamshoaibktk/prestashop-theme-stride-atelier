@@ -903,3 +903,7 @@ body.hbk-hsticky-up #header.header.hbk-header-away { transform: translateY(-100%
   .hbk-ruler__note{font-size:.8125rem}
   .hbk-ruler__ticks{height:26px;background-size:2px 16px,100% 8px}
 }
+
+/* Sort button: a long label ends in an ellipsis instead of running over the arrow and out of a phone screen. */
+body.hbk .products__sort, body.hbk .products__sort-dropdown { min-width: 0; max-width: 100%; }
+body.hbk .products__sort .products__sort-dropdown-button { display: block; max-width: 100%; overflow: hidden; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
